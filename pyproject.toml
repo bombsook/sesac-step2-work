@@ -1,0 +1,46 @@
+[project]
+name = "sesac-step2-practice"
+version = "0.1.0"
+description = "숙명여대 SeSAC AI 과정 Step2 실습 저장소"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "ipykernel>=7.4",
+    "jupyter>=1.1.1",
+    "python-dotenv>=1.0",
+    # day06: 프롬프트, 구조화 출력, Jev
+    "langchain-upstage>=0.7.7",
+    "langchain-typesafe>=0.1.0",
+    "pydantic>=2.11",
+    # day07: 긴 대화, 컨텍스트 설계(토큰 수 세기)
+    "tokenizers>=0.20",
+    # day08~10: RAG(PDF 읽기, 청크 나누기, 로컬 임베딩, Chroma, Supabase pgvector, Streamlit 앱)
+    "langchain-postgres>=0.0.19",
+    "pypdf>=5.0",
+    "langchain-community>=0.4",
+    "langchain-text-splitters>=1.1",
+    "langchain-chroma>=1.1",
+    "langchain-huggingface>=1.2",
+    "sentence-transformers>=5.0",
+    "transformers>=5.12",
+    "torch>=2.6",
+    "streamlit>=1.45",
+    "requests>=2.32",
+    # day11: LangGraph 그래프와 체크포인터
+    "langgraph>=1.2",
+    "langgraph-checkpoint-sqlite>=3.1",
+]
+
+# 리눅스에서는 GPU 용 torch 대신 가벼운 CPU 용을 받습니다(맥과 윈도는 기본 PyPI 가 CPU 용)
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv]
+# langchain-upstage 는 tokenizers 0.20 대로 묶여 있지만 쓰는 기능(Tokenizer.from_pretrained, encode)은 0.22 에서도 같습니다.
+# 로컬 임베딩 모델(bekko, ModernBERT)에 필요한 transformers 5.12 이상이 tokenizers 0.22 이상을 요구해 묶음을 풉니다.
+override-dependencies = ["tokenizers>=0.22"]
