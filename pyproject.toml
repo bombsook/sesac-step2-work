@@ -26,6 +26,14 @@ dependencies = [
     "torch>=2.6",
     "streamlit>=1.45",
     "requests>=2.32",
+    # day09: RAG 평가(골든셋 자동 생성, RAGAS 지표 6개를 DeepEval 로), 크로스 인코더 리랭킹은 sentence-transformers
+    "deepeval==4.3.2",
+    "rank-bm25>=0.2.2",
+    "langchain-classic>=1.0",
+    # day09: DeepEval 의 Jev 판정(JevEval, TypeSafeModel)
+    "typesafe-sdk>=0.7.6",
+    # day09: 한국어 형태소 분석기(키워드 검색어 뽑기, BM25 낱말 나누기)
+    "kiwipiepy>=0.26.0",
     # day11: LangGraph 그래프와 체크포인터
     "langgraph>=1.2",
     "langgraph-checkpoint-sqlite>=3.1",
