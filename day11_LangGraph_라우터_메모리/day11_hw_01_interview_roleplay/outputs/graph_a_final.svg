@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1600" viewBox="0 0 1700 1600" role="img" aria-labelledby="title desc">
+<title id="title">보완한 A안 · 공통 질문 노드 그래프 구조도</title>
+<desc id="desc">작업 노드 8개, 조건 분기 4개입니다. START에서 입력 유형을 분류합니다. 면접관 선택 요청은 기존 면접관이 없으면 선택 후 질문으로, 있으면 진행 안내로 갑니다. 답변은 채점 가능하면 채점하고 5회 미만이면 질문, 5회 완료면 리포트로 갑니다. 채점 불가면 진행 안내로 갑니다. 결과 요청과 잡담은 각 응답 노드로 갑니다. 모든 출력은 END로 연결됩니다.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#758b7c"/></marker></defs>
+<style>
+text{font-family:"Malgun Gothic","Segoe UI",sans-serif;fill:#24382e}.kicker{font-size:14px;letter-spacing:1.6px;fill:#527760}.title{font-size:23px;font-weight:700}.sub{font-size:16px;fill:#52665a}.tag{font-size:12px;letter-spacing:1px;fill:#6d8072}.condition{font-size:17px;fill:#755c27}.edge{fill:none;stroke:#758b7c;stroke-width:2;stroke-linejoin:round;marker-end:url(#arrow)}.edge-label{font-size:16px;fill:#4e6557;paint-order:stroke;stroke:#f7f7f2;stroke-width:8;stroke-linejoin:round}.terminal rect{fill:#eaf0eb;stroke:#c5d2c8;stroke-width:1.5}.terminal text{font-size:15px;fill:#42604d}.small{font-size:16px;fill:#607468}.lane{font-size:14px;letter-spacing:1px;fill:#6a7f70}
+</style>
+<rect width="1700" height="1600" fill="#f7f7f2"/>
+<text x="65" y="46" class="kicker">INTERVIEW LAB / SELECTED GRAPH</text>
+<text x="1635" y="46" text-anchor="end" class="small">DAY 11 · 0단계 전체 설계</text>
+<line x1="65" y1="67" x2="1635" y2="67" stroke="#cbd6cc"/>
+<text x="65" y="119" style="font-size:35px;font-weight:700">A안 · 공통 질문 노드</text>
+<text x="65" y="153" class="sub">작업 노드 8개 · 조건 분기 4개 · 면접관 선택 여부는 선택 전에 확인</text>
+<g class="terminal"><rect x="787" y="176" width="86" height="34" rx="17"/><text x="830" y="199" text-anchor="middle">START</text></g>
+<path class="edge" d="M830 210 V239"/>
+<g class="node" data-name="입력 유형 분류"><rect x="685" y="239" width="290" height="110" rx="13" fill="#f4f0fa" stroke="#cdbde0" stroke-width="1.7"/><text x="705" y="262" class="tag">JEV · CHOICE</text><text x="705" y="291" class="title">입력 유형 분류</text><text x="705" y="316" class="sub">면접관 선택 / 면접 답변</text><text x="705" y="337" class="sub">결과 요청 / 잡담</text></g>
+<path class="edge" d="M830 349 V382"/>
+<g class="decision"><polygon points="830,382 940,420 830,458 720,420" fill="#fcf5e8" stroke="#b7a16e" stroke-width="1.6"/><text x="830" y="426" text-anchor="middle" class="condition">어떤 말인가?</text></g>
+<path class="edge" d="M720 420 H190 V512"/>
+<path class="edge" d="M830 458 V512"/>
+<path class="edge" d="M940 420 H1200 V500"/>
+<path class="edge" d="M940 420 H1510 V500"/>
+<text x="395" y="404" text-anchor="middle" class="edge-label">면접관 선택 요청</text>
+<text x="880" y="486" text-anchor="middle" class="edge-label">면접 답변</text>
+<text x="1080" y="404" text-anchor="middle" class="edge-label">결과 요청</text>
+<text x="1425" y="404" text-anchor="middle" class="edge-label">잡담</text>
+<text x="190" y="484" text-anchor="middle" class="lane">01 / SELECT</text>
+<g class="decision"><polygon points="190,512 300,550 190,588 80,550" fill="#fcf5e8" stroke="#b7a16e" stroke-width="1.6"/><text x="190" y="544.5" text-anchor="middle" class="condition">이미 면접관을</text><text x="190" y="567.5" text-anchor="middle" class="condition">선택했나?</text></g>
+<g class="decision"><polygon points="830,512 940,550 830,588 720,550" fill="#fcf5e8" stroke="#b7a16e" stroke-width="1.6"/><text x="830" y="544.5" text-anchor="middle" class="condition">지금 채점할 수</text><text x="830" y="567.5" text-anchor="middle" class="condition">있는 상태인가?</text></g>
+<path class="edge" d="M190 588 V740"/>
+<text x="240" y="668" text-anchor="middle" class="edge-label">아니오</text>
+<path class="edge" d="M300 550 H490 V740"/>
+<text x="389" y="532" text-anchor="middle" class="edge-label">예 · 이미 선택됨</text>
+<path class="edge" d="M720 550 H490 V740"/>
+<text x="608" y="532" text-anchor="middle" class="edge-label">아니오</text>
+<text x="608" y="592" text-anchor="middle" class="edge-label">질문 전 / 면접 종료 후</text>
+<path class="edge" d="M830 588 V740"/>
+<text x="884" y="656" text-anchor="middle" class="edge-label">예</text>
+<text x="936" y="688" text-anchor="middle" class="edge-label">질문 있음 + 진행 중</text>
+<g class="node" data-name="면접관 고르기"><rect x="65" y="740" width="250" height="110" rx="13" fill="#f4f0fa" stroke="#cdbde0" stroke-width="1.7"/><text x="85" y="763" class="tag">JEV · CHOICE</text><text x="85" y="792" class="title">면접관 고르기</text><text x="85" y="817" class="sub">기술 · 인성 · 압박 중 선택</text><text x="85" y="838" class="sub">최초 선택 결과 저장</text></g>
+<g class="node" data-name="진행 안내"><rect x="365" y="740" width="250" height="110" rx="13" fill="#ffffff" stroke="#c7d2cc" stroke-width="1.7"/><text x="385" y="763" class="tag">CODE</text><text x="385" y="792" class="title">진행 안내</text><text x="385" y="817" class="sub">최초 선택 / 새 세션 안내</text><text x="385" y="838" class="sub">면접관·라운드·점수 유지</text></g>
+<g class="node" data-name="답변 채점"><rect x="705" y="740" width="250" height="110" rx="13" fill="#f0f7f1" stroke="#b2cebb" stroke-width="1.7"/><text x="725" y="763" class="tag">SOLAR</text><text x="725" y="792" class="title">답변 채점</text><text x="725" y="817" class="sub">1~5점 · 잘한 점 · 고칠 점</text><text x="725" y="838" class="sub">완료한 답변 수 +1</text></g>
+<path class="edge" d="M490 850 V920"/><g class="terminal"><rect x="447" y="920" width="86" height="34" rx="17"/><text x="490" y="943" text-anchor="middle">END</text></g>
+<path class="edge" d="M190 850 V1160"/>
+<text x="215" y="1012" text-anchor="start" class="edge-label">첫 질문</text>
+<path class="edge" d="M830 850 V922"/>
+<text x="904" y="893" text-anchor="middle" class="edge-label">채점 결과 저장</text>
+<g class="decision"><polygon points="830,922 940,960 830,998 720,960" fill="#fcf5e8" stroke="#b7a16e" stroke-width="1.6"/><text x="830" y="954.5" text-anchor="middle" class="condition">답변 5개를</text><text x="830" y="977.5" text-anchor="middle" class="condition">모두 채점했나?</text></g>
+<path class="edge" d="M720 960 H650 V1060 H330 V1215 H315"/>
+<text x="495" y="1044" text-anchor="middle" class="edge-label">아니오 · 다음 질문</text>
+<path class="edge" d="M830 998 V1160"/>
+<text x="888" y="1090" text-anchor="middle" class="edge-label">예 · 5회 완료</text>
+<g class="node" data-name="질문"><rect x="65" y="1160" width="250" height="110" rx="13" fill="#f0f7f1" stroke="#b2cebb" stroke-width="1.7"/><text x="85" y="1183" class="tag">SOLAR</text><text x="85" y="1212" class="title">질문</text><text x="85" y="1237" class="sub">회사 · 직무 · 면접관 반영</text><text x="85" y="1258" class="sub">한 번에 질문 하나 생성</text></g>
+<g class="node" data-name="최종 리포트"><rect x="705" y="1160" width="250" height="110" rx="13" fill="#f0f7f1" stroke="#b2cebb" stroke-width="1.7"/><text x="725" y="1183" class="tag">CODE + SOLAR</text><text x="725" y="1212" class="title">최종 리포트</text><text x="725" y="1237" class="sub">총점: 코드로 합산</text><text x="725" y="1258" class="sub">강점 · 약점 · 다음 연습</text></g>
+<path class="edge" d="M190 1270 V1325"/><g class="terminal"><rect x="147" y="1325" width="86" height="34" rx="17"/><text x="190" y="1348" text-anchor="middle">END</text></g>
+<path class="edge" d="M830 1270 V1325"/><g class="terminal"><rect x="787" y="1325" width="86" height="34" rx="17"/><text x="830" y="1348" text-anchor="middle">END</text></g>
+<g class="node" data-name="결과 요청 처리"><rect x="1065" y="500" width="270" height="110" rx="13" fill="#ffffff" stroke="#c7d2cc" stroke-width="1.7"/><text x="1085" y="523" class="tag">CODE</text><text x="1085" y="552" class="title">결과 요청 처리</text><text x="1085" y="577" class="sub">없음: 아직 결과 없음 안내</text><text x="1085" y="598" class="sub">진행: 중간 결과 / 종료: 리포트</text></g>
+<g class="node" data-name="잡담 응답"><rect x="1385" y="500" width="250" height="110" rx="13" fill="#f0f7f1" stroke="#b2cebb" stroke-width="1.7"/><text x="1405" y="523" class="tag">SOLAR</text><text x="1405" y="552" class="title">잡담 응답</text><text x="1405" y="577" class="sub">짧은 응답 · 면접 복귀</text><text x="1405" y="598" class="sub">현재 질문과 진행 상태 유지</text></g>
+<path class="edge" d="M1200 610 V1325"/><g class="terminal"><rect x="1157" y="1325" width="86" height="34" rx="17"/><text x="1200" y="1348" text-anchor="middle">END</text></g>
+<text x="1200" y="933" text-anchor="middle" class="edge-label">결과 조회만 수행</text>
+<text x="1200" y="961" text-anchor="middle" class="edge-label">라운드·점수 유지</text>
+<path class="edge" d="M1510 610 V1325"/><g class="terminal"><rect x="1467" y="1325" width="86" height="34" rx="17"/><text x="1510" y="1348" text-anchor="middle">END</text></g>
+<text x="1510" y="933" text-anchor="middle" class="edge-label">잡담은 채점하지 않음</text>
+<text x="1510" y="961" text-anchor="middle" class="edge-label">라운드·점수 유지</text>
+<line x1="65" y1="1404" x2="1635" y2="1404" stroke="#cbd6cc"/>
+<rect x="65" y="1432" width="13" height="13" rx="3" fill="#c1d7c7"/><text x="89" y="1445" class="small">사각형: 작업 노드</text>
+<polygon points="350,1432 357,1439 350,1446 343,1439" fill="#eadcba"/><text x="369" y="1445" class="small">마름모: 코드로 판단하는 조건 분기</text>
+<text x="1635" y="1445" text-anchor="end" class="small">여러 END 표시는 같은 종료 지점을 나누어 그린 것</text>
+<text x="65" y="1490" style="font-size:18px;font-weight:650">END = 이번 응답 종료 → 다음 입력을 기다림</text>
+<text x="65" y="1521" class="small">다음 입력은 같은 thread_id로 START에 들어옵니다. 첫 질문을 받은 시점의 완료 답변 수는 0개입니다.</text>
+<text x="65" y="1552" class="small">그래프 바깥: Streamlit에서 세션 선택 ↔ 같은 thread_id의 상태 사용 ↔ SqliteSaver로 checkpoint.db에 저장</text>
+<text x="1635" y="1584" text-anchor="end" class="tag">보완한 A안 기준 · 2026.12.17</text>
+</svg>
