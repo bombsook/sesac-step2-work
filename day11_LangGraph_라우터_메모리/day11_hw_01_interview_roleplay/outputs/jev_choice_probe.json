@@ -1,0 +1,168 @@
+{
+  "recorded_at": "2026-12-17T17:20:37.386030+09:00",
+  "model": "jev",
+  "input_context": "각 입력 문장만 state로 전달하며 이전 면접 대화는 제공하지 않음",
+  "questions": {
+    "utterance_type": {
+      "type": "choice",
+      "criteria": {
+        "면접관 선택": "기술,인성,압박 중 원하는 면접관을 선택하거나 바꾸려는 말",
+        "면접 답변": "현재 면접 질문에 자신의 경험이나 생각을 답하는 말.모르겠다는 응답도 포함",
+        "결과 요청": "현재까지의 점수, 패드백 또는 최종 리포트를 보여 달라는 말",
+        "잡담": "면접관 선택, 면접 답변, 결과 요청에 해당하지 않는 일상 대화나 면접과 무관한 질문"
+      },
+      "instructions": "면접 롤플레잉 앱에서 사용자의 말을 선택지의 정의에 따라 분류하라."
+    },
+    "interviewer": {
+      "type": "choice",
+      "criteria": {
+        "기술": "기술 지식과 실무 역량을 확인하는 기술 면접관",
+        "인성": "성향, 태도, 협업 경험을 확인하는 인성 면접관",
+        "압박": "날카롭게 되묻고 답변의 근거와 일관성을 검증하는 압박 면접관"
+      },
+      "instructions": "사용자가 선택하려는 면접관의 유형은 무엇인가?"
+    }
+  },
+  "results": [
+    {
+      "input": "압박 면접으로 할래",
+      "response": {
+        "model": "jev",
+        "answers": {
+          "utterance_type": {
+            "type": "choice",
+            "choice": "면접관 선택",
+            "probabilities": {
+              "면접관 선택": 0.99,
+              "면접 답변": 0.0,
+              "결과 요청": 0.0,
+              "잡담": 0.01
+            },
+            "confidence": 0.99
+          },
+          "interviewer": {
+            "type": "choice",
+            "choice": "압박",
+            "probabilities": {
+              "기술": 0.0,
+              "인성": 0.0,
+              "압박": 1.0
+            },
+            "confidence": 1.0
+          }
+        },
+        "usage": {
+          "input_tokens": 615,
+          "output_tokens": 102,
+          "total_tokens": 717
+        },
+        "request_id": null
+      }
+    },
+    {
+      "input": "잘 모르겠습니다",
+      "response": {
+        "model": "jev",
+        "answers": {
+          "utterance_type": {
+            "type": "choice",
+            "choice": "면접 답변",
+            "probabilities": {
+              "면접관 선택": 0.0,
+              "면접 답변": 0.99,
+              "결과 요청": 0.0,
+              "잡담": 0.01
+            },
+            "confidence": 0.99
+          },
+          "interviewer": {
+            "type": "choice",
+            "choice": "인성",
+            "probabilities": {
+              "기술": 0.13,
+              "인성": 0.74,
+              "압박": 0.13
+            },
+            "confidence": 0.61
+          }
+        },
+        "usage": {
+          "input_tokens": 614,
+          "output_tokens": 101,
+          "total_tokens": 715
+        },
+        "request_id": null
+      }
+    },
+    {
+      "input": "결과 보여 줘",
+      "response": {
+        "model": "jev",
+        "answers": {
+          "utterance_type": {
+            "type": "choice",
+            "choice": "결과 요청",
+            "probabilities": {
+              "면접관 선택": 0.0,
+              "면접 답변": 0.0,
+              "결과 요청": 1.0,
+              "잡담": 0.0
+            },
+            "confidence": 1.0
+          },
+          "interviewer": {
+            "type": "choice",
+            "choice": "기술",
+            "probabilities": {
+              "기술": 0.53,
+              "인성": 0.25,
+              "압박": 0.22
+            },
+            "confidence": 0.3
+          }
+        },
+        "usage": {
+          "input_tokens": 612,
+          "output_tokens": 100,
+          "total_tokens": 712
+        },
+        "request_id": null
+      }
+    },
+    {
+      "input": "오늘 날씨 어때",
+      "response": {
+        "model": "jev",
+        "answers": {
+          "utterance_type": {
+            "type": "choice",
+            "choice": "잡담",
+            "probabilities": {
+              "면접관 선택": 0.0,
+              "면접 답변": 0.0,
+              "결과 요청": 0.0,
+              "잡담": 1.0
+            },
+            "confidence": 1.0
+          },
+          "interviewer": {
+            "type": "choice",
+            "choice": "인성",
+            "probabilities": {
+              "기술": 0.06,
+              "인성": 0.88,
+              "압박": 0.06
+            },
+            "confidence": 0.82
+          }
+        },
+        "usage": {
+          "input_tokens": 613,
+          "output_tokens": 99,
+          "total_tokens": 712
+        },
+        "request_id": null
+      }
+    }
+  ]
+}
