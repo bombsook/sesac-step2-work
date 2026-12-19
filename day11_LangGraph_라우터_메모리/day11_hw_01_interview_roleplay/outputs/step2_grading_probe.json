@@ -1,0 +1,223 @@
+{
+  "recorded_at": "2026-12-19T14:36:40.907727+09:00",
+  "model": "solar-mini-4-5",
+  "temperature": 0,
+  "company": "A은행",
+  "job": "데이터 분석",
+  "interviewer": "압박",
+  "question": "A은행 데이터 분석 직무에서, 본인이 제시한 분석 결과가 실제 의사결정으로 이어졌다고 주장할 때 그 효과를 어떻게 측정했고, 그 측정 방식이 다른 요인들의 영향을 배제했다는 근거는 무엇인지 구체적으로 설명해 보세요.",
+  "sample_answer_is_fictional": true,
+  "system_prompt": "너는 A은행 데이터 분석 직무의 면접 답변을 평가하는 평가자다. 회사와 질문은 가상 면접 연습용이다. 제출된 답변의 내용만 근거로 두 답변에 동일한 기준을 적용한다. 질문에 대한 관련성, 경험과 역할의 구체성, 효과 측정 및 다른 요인 통제에 대한 논리, 한계 인식을 평가한다. 1점은 답변하지 못했거나 질문에 해당하는 내용이 없음, 2점은 관련 언급이 있으나 구체적 근거가 거의 없음, 3점은 일부 요구에 답했으나 주요 설명이 부족함, 4점은 대부분의 요구에 구체적으로 답했으나 일부 보완이 필요함, 5점은 요구에 충분히 구체적이고 논리적으로 답함이다. 답변 길이 자체로 점수를 정하지 말고, 답변에 없는 수행이나 장점을 만들어 내지 말라. 가상 사례의 실제 발생 여부를 검증하는 과제가 아니므로 제시된 내용의 충실도와 논리를 평가하라. 요청한 스키마에 맞춰 점수, 잘한 점, 고칠 점을 한국어로 반환하라.",
+  "schema": {
+    "properties": {
+      "score": {
+        "description": "질문에 대한 답변 평가 점수. 1~5 사이 정수",
+        "maximum": 5,
+        "minimum": 1,
+        "title": "Score",
+        "type": "integer"
+      },
+      "good_points": {
+        "description": "제출한 답변에서 확인되는 잘한 점. 근거가 없으면 빈 목록",
+        "items": {
+          "type": "string"
+        },
+        "title": "Good Points",
+        "type": "array"
+      },
+      "improve_points": {
+        "description": "제출한 답변 내용을 짚는 구체적인 개선점. 없으면 빈 목록",
+        "items": {
+          "type": "string"
+        },
+        "title": "Improve Points",
+        "type": "array"
+      }
+    },
+    "required": [
+      "score",
+      "good_points",
+      "improve_points"
+    ],
+    "title": "InterviewGrade",
+    "type": "object"
+  },
+  "results": [
+    {
+      "label": "구체적인 연습용 답변",
+      "answer": "가상의 은행 고객 이탈 방지 프로젝트에서 저는 상담 이력과 거래 빈도를 분석해 이탈 위험 고객에게 우선 상담을 제공하자고 제안했습니다. 효과를 확인하기 전에 4주 내 이탈률을 주지표로, 상담 비용과 민원 발생률을 보조지표로 정했습니다. 대상 고객 2만 명을 고객 단위로 무작위 배정해 기존 대응 집단과 우선 상담 집단을 각 1만 명으로 나눴습니다. 같은 기간에 운영했고, 연령과 기존 거래 빈도의 분포가 비슷한지 확인했으며 다른 캠페인 노출도 두 집단에서 점검했습니다. 배정된 집단을 기준으로 분석한 결과 이탈률은 기존 대응 집단 8.0%, 우선 상담 집단 6.5%로 1.5%포인트 낮았습니다. 두 비율 차이의 95% 신뢰구간은 약 -2.2~-0.8%포인트였습니다. 제 역할은 분석 설계와 결과 보고였고, 실행과 확대 여부는 운영 부서가 결정했습니다. 무작위 배정과 동기간 대조군으로 외부 요인의 영향을 줄였지만, 집단 간 상담 정보 전파 가능성과 4주라는 짧은 관찰 기간 때문에 다른 영향을 완전히 배제했다고 단정하지 않았습니다. 이 한계를 보고서에 적고 장기 추적을 제안했습니다.",
+      "evaluation": {
+        "score": 4,
+        "good_points": [
+          "이탈률을 주지표, 상담 비용과 민원 발생률을 보조지표로 설정해 효과 측정 기준을 구체화함",
+          "고객 단위 무작위 배정으로 2만 명을 각 1만 명씩 나누고 동기간 대조군을 운영해 인과적 비교의 기본 설계를 제시함",
+          "연령과 기존 거래 빈도 분포 유사성 및 다른 캠페인 노출을 점검한 내용을 언급함",
+          "이탈률 8.0% 대 6.5%, 1.5%포인트 차이와 95% 신뢰구간(-2.2~-0.8%포인트)을 제시해 효과 크기와 불확실성을 함께 보고함",
+          "분석 설계와 결과 보고라는 본인 역할을 구분하고 실행·확대 결정은 운영 부서라고 밝혀 역할 범위를 명확히 함",
+          "상담 정보 전파 가능성과 4주라는 짧은 관찰 기간을 한계로 인정하고 장기 추적을 제안해 한계 인식을 보임"
+        ],
+        "improve_points": [
+          "무작위 배정 후 집단 간 분포 유사성을 어떤 통계량이나 기준으로 확인했는지 구체적 근거가 부족함",
+          "다른 캠페인 노출을 점검했다는 언급은 있으나, 점검 결과와 이를 어떻게 통제·해석했는지 설명이 부족함",
+          "상담 정보 전파 가능성을 줄이기 위한 구체적 조치나 민감도 분석 등 대안적 확인 방법이 제시되지 않음",
+          "신뢰구간이 0을 포함하지 않는다는 해석은 가능하지만, 표본 크기·이탈률 측정 방식·결측 처리 등 측정 세부 근거가 더 구체적이면 좋겠음",
+          "의사결정으로 이어졌다는 주장과 관련해 실제 채택·실행 여부나 후속 행동 변화를 어떻게 확인했는지 연결이 다소 약함"
+        ]
+      },
+      "raw_response": {
+        "content": "",
+        "additional_kwargs": {
+          "refusal": null
+        },
+        "response_metadata": {
+          "token_usage": {
+            "completion_tokens": 329,
+            "prompt_tokens": 805,
+            "total_tokens": 1134,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "model_provider": "openai",
+          "model_name": "solar-mini-4-5-261203",
+          "system_fingerprint": null,
+          "id": "c97c3d49-2715-4ce1-86a6-9482e6f1d194",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "normalized_finish_reason": "tool_call"
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a28ccd-5f54-7511-9be3-561f4fc75611-0",
+        "tool_calls": [
+          {
+            "name": "InterviewGrade",
+            "args": {
+              "good_points": [
+                "이탈률을 주지표, 상담 비용과 민원 발생률을 보조지표로 설정해 효과 측정 기준을 구체화함",
+                "고객 단위 무작위 배정으로 2만 명을 각 1만 명씩 나누고 동기간 대조군을 운영해 인과적 비교의 기본 설계를 제시함",
+                "연령과 기존 거래 빈도 분포 유사성 및 다른 캠페인 노출을 점검한 내용을 언급함",
+                "이탈률 8.0% 대 6.5%, 1.5%포인트 차이와 95% 신뢰구간(-2.2~-0.8%포인트)을 제시해 효과 크기와 불확실성을 함께 보고함",
+                "분석 설계와 결과 보고라는 본인 역할을 구분하고 실행·확대 결정은 운영 부서라고 밝혀 역할 범위를 명확히 함",
+                "상담 정보 전파 가능성과 4주라는 짧은 관찰 기간을 한계로 인정하고 장기 추적을 제안해 한계 인식을 보임"
+              ],
+              "improve_points": [
+                "무작위 배정 후 집단 간 분포 유사성을 어떤 통계량이나 기준으로 확인했는지 구체적 근거가 부족함",
+                "다른 캠페인 노출을 점검했다는 언급은 있으나, 점검 결과와 이를 어떻게 통제·해석했는지 설명이 부족함",
+                "상담 정보 전파 가능성을 줄이기 위한 구체적 조치나 민감도 분석 등 대안적 확인 방법이 제시되지 않음",
+                "신뢰구간이 0을 포함하지 않는다는 해석은 가능하지만, 표본 크기·이탈률 측정 방식·결측 처리 등 측정 세부 근거가 더 구체적이면 좋겠음",
+                "의사결정으로 이어졌다는 주장과 관련해 실제 채택·실행 여부나 후속 행동 변화를 어떻게 확인했는지 연결이 다소 약함"
+              ],
+              "score": 4
+            },
+            "id": "call_26adadf200454defaf395941",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 805,
+          "output_tokens": 329,
+          "total_tokens": 1134,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      }
+    },
+    {
+      "label": "잘 모르겠습니다",
+      "answer": "잘 모르겠습니다",
+      "evaluation": {
+        "score": 1,
+        "good_points": [],
+        "improve_points": [
+          "효과 측정 방식과 다른 요인 통제 근거를 전혀 제시하지 못함",
+          "분석 결과가 실제 의사결정으로 이어진 구체적 사례와 역할을 설명하지 못함"
+        ]
+      },
+      "raw_response": {
+        "content": "",
+        "additional_kwargs": {
+          "refusal": null
+        },
+        "response_metadata": {
+          "token_usage": {
+            "completion_tokens": 75,
+            "prompt_tokens": 593,
+            "total_tokens": 668,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": 0,
+              "audio_tokens": 0,
+              "reasoning_tokens": 0,
+              "rejected_prediction_tokens": 0,
+              "text_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": 0,
+              "cache_write_tokens": null,
+              "cached_tokens": 0,
+              "image_tokens": null,
+              "text_tokens": null
+            }
+          },
+          "model_provider": "openai",
+          "model_name": "solar-mini-4-5-261203",
+          "system_fingerprint": null,
+          "id": "94060748-6fb7-41a6-8c00-20101656ac2c",
+          "finish_reason": "tool_calls",
+          "logprobs": null,
+          "normalized_finish_reason": "tool_call"
+        },
+        "type": "ai",
+        "name": null,
+        "id": "lc_run--01a28ccd-642f-71e6-b50c-1360423b7b63-0",
+        "tool_calls": [
+          {
+            "name": "InterviewGrade",
+            "args": {
+              "good_points": [],
+              "improve_points": [
+                "효과 측정 방식과 다른 요인 통제 근거를 전혀 제시하지 못함",
+                "분석 결과가 실제 의사결정으로 이어진 구체적 사례와 역할을 설명하지 못함"
+              ],
+              "score": 1
+            },
+            "id": "call_e566d52fd52245ab95ae99b0",
+            "type": "tool_call"
+          }
+        ],
+        "invalid_tool_calls": [],
+        "usage_metadata": {
+          "input_tokens": 593,
+          "output_tokens": 75,
+          "total_tokens": 668,
+          "input_token_details": {
+            "audio": 0,
+            "cache_read": 0
+          },
+          "output_token_details": {
+            "audio": 0,
+            "reasoning": 0
+          }
+        }
+      }
+    }
+  ]
+}
