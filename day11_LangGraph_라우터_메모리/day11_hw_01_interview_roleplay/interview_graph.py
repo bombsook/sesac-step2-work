@@ -1,6 +1,7 @@
-"""Jev로 입력을 분류하고 Solar로 면접 질문과 답변 채점을 합니다."""
+"""Jev로 입력을 분류하고 Solar로 질문, 채점, 최종 리포트를 만듭니다."""
 
 import argparse
+import json
 import os
 from pathlib import Path
 from typing import Annotated, TypedDict
@@ -30,6 +31,19 @@ class InterviewGrade(BaseModel):
     improve_points: list[str] = Field(description="답변 내용을 짚는 개선점")
 
 
+class ReportText(BaseModel):
+    strengths: list[str] = Field(description="답변 기록에서 확인되는 강점")
+    weaknesses: list[str] = Field(description="답변 기록에서 확인되는 약점")
+    next_practice: list[str] = Field(description="다음 면접에서 연습할 구체적인 내용")
+
+
+class FinalReport(TypedDict):
+    total_score: int
+    strengths: list[str]
+    weaknesses: list[str]
+    next_practice: list[str]
+
+
 class InterviewState(TypedDict):
     messages: Annotated[list, add_messages]
     company: str
@@ -41,6 +55,7 @@ class InterviewState(TypedDict):
     current_question: str | None
     completed_rounds: int
     round_results: list[RoundResult]
+    final_report: FinalReport | None
     visited_nodes: list[str]
 
 
@@ -98,8 +113,20 @@ def make_solar():
     return ChatUpstage(model="solar-mini-4-5", base_url="https://api.upstage.ai/v1", temperature=0)
 
 
+def format_report(report: FinalReport) -> str:
+    def lines(items: list[str]) -> str:
+        return "\n".join(f"- {item}" for item in items) or "- 없음"
+
+    return (
+        f"최종 리포트\n총점: {report['total_score']}/25\n"
+        f"강점:\n{lines(report['strengths'])}\n"
+        f"약점:\n{lines(report['weaknesses'])}\n"
+        f"다음에 연습할 것:\n{lines(report['next_practice'])}"
+    )
+
+
 def build_graph(classifier=None, solar=None):
-    """입력 분류, 질문 생성, 채점 노드를 조립합니다."""
+    """입력 분류, 질문, 채점, 최종 리포트를 연결합니다."""
     if classifier is None:
         classifier = make_classifier()
     if solar is None:
@@ -138,9 +165,6 @@ def build_graph(classifier=None, solar=None):
         }
 
     def question(state: InterviewState):
-        if state["completed_rounds"] >= 5:
-            return {"current_question": None, "visited_nodes": state["visited_nodes"] + ["질문"]}
-
         perspectives = {
             "기술": "직무 지식과 실무 문제 해결 과정을 확인한다. 담백하고 구체적으로 묻는다.",
             "인성": "협업, 태도, 갈등 해결 경험을 확인한다. 정중하고 편안하게 묻는다.",
@@ -159,7 +183,18 @@ def build_graph(classifier=None, solar=None):
         prompt = f"지난 질문:\n{previous_text}\n\n새 질문 하나를 만들어 줘."
         new_question = solar.invoke([SystemMessage(content=system), HumanMessage(content=prompt)]).content.strip()
         if new_question in previous:
-            retry_prompt = prompt + "\n방금 만든 질문은 지난 질문과 글자 그대로 같습니다. 다른 역량에 관한 질문 하나를 만들어 줘."
+            retry_focus = [
+                "직무 문제 해결 경험",
+                "업무 결과를 검증한 과정",
+                "협업 과정에서 의견 차이를 조정한 경험",
+                "업무 품질과 위험을 점검한 과정",
+                "여러 과제의 우선순위를 정하고 개선한 과정",
+            ][state["completed_rounds"]]
+            retry_prompt = (
+                f"지난 질문:\n{previous_text}\n\n방금 중복 생성한 질문: {new_question}\n"
+                f"위 질문들의 주제를 반복하지 말고, 이번에는 '{retry_focus}'을 확인하는 질문 하나를 만들어 줘. "
+                "회사와 직무에 맞게 구체화하되, 지난 질문의 문장을 다시 쓰지 마라."
+            )
             new_question = solar.invoke([SystemMessage(content=system), HumanMessage(content=retry_prompt)]).content.strip()
         if new_question in previous:
             raise ValueError("이전 질문과 다른 질문을 만들지 못했습니다.")
@@ -206,9 +241,47 @@ def build_graph(classifier=None, solar=None):
             "visited_nodes": state["visited_nodes"] + ["답변 채점"],
         }
 
-    def result_placeholder(state: InterviewState):
+    def route_after_grade(state: InterviewState):
+        return "final_report" if state["completed_rounds"] == 5 else "question"
+
+    def final_report(state: InterviewState):
+        payload = {
+            "company": state["company"],
+            "job": state["job"],
+            "interviewer": state["interviewer"],
+            "round_results": state["round_results"],
+        }
+        system = (
+            "너는 면접 연습 결과를 정리하는 평가자다. 제공된 회사, 직무, 다섯 라운드의 질문, 답변, 점수, 피드백만 근거로 "
+            "강점, 약점, 다음에 연습할 내용을 한국어로 작성하라. 한 번만 나온 내용을 반복된 경향이라고 단정하지 마라. "
+            "제공되지 않은 경험이나 회사 사실을 만들지 마라. 다음 연습은 약점과 연결된 구체적인 행동으로 적어라."
+        )
+        writing = solar.with_structured_output(ReportText).invoke(
+            [SystemMessage(content=system), HumanMessage(content=json.dumps(payload, ensure_ascii=False))]
+        )
+        report: FinalReport = {
+            "total_score": sum(item["score"] for item in state["round_results"]),
+            "strengths": writing.strengths,
+            "weaknesses": writing.weaknesses,
+            "next_practice": writing.next_practice,
+        }
         return {
-            "messages": [AIMessage(content="결과 요청 처리 노드에 도착했습니다. 결과 표시는 이후 단계에서 만듭니다.")],
+            "final_report": report,
+            "messages": [AIMessage(content=format_report(report))],
+            "visited_nodes": state["visited_nodes"] + ["최종 리포트"],
+        }
+
+    def result(state: InterviewState):
+        if state["final_report"] is None:
+            score = sum(item["score"] for item in state["round_results"])
+            message = (
+                f"현재 {state['completed_rounds']}/5라운드 완료, 누적 점수 {score}/{state['completed_rounds'] * 5}점입니다."
+                if state["completed_rounds"] else "아직 채점된 답변이 없습니다."
+            )
+        else:
+            message = format_report(state["final_report"])
+        return {
+            "messages": [AIMessage(content=message)],
             "visited_nodes": state["visited_nodes"] + ["결과 요청 처리"],
         }
 
@@ -235,7 +308,8 @@ def build_graph(classifier=None, solar=None):
     builder.add_node("choose_interviewer", choose_interviewer)
     builder.add_node("question", question)
     builder.add_node("grade", grade)
-    builder.add_node("result", result_placeholder)
+    builder.add_node("final_report", final_report)
+    builder.add_node("result", result)
     builder.add_node("chat", chat_placeholder)
     builder.add_node("guide", guide)
 
@@ -251,8 +325,11 @@ def build_graph(classifier=None, solar=None):
         },
     )
     builder.add_edge("choose_interviewer", "question")
-    builder.add_edge("grade", "question")
-    for node in ("question", "result", "chat", "guide"):
+    builder.add_conditional_edges(
+        "grade", route_after_grade,
+        {"question": "question", "final_report": "final_report"},
+    )
+    for node in ("question", "final_report", "result", "chat", "guide"):
         builder.add_edge(node, END)
     return builder.compile()
 
@@ -269,18 +346,26 @@ def new_state(company: str, job: str) -> InterviewState:
         "current_question": None,
         "completed_rounds": 0,
         "round_results": [],
+        "final_report": None,
         "visited_nodes": [],
     }
 
 
 def run_demo():
-    """면접관 선택부터 두 답변의 채점과 다음 질문까지 확인합니다."""
+    """다섯 라운드와 최종 리포트, 결과 재요청을 확인합니다."""
     graph = build_graph()
     state = new_state("A은행", "데이터 분석")
     examples = [
         ("면접관 선택", "압박 면접으로 할래"),
         ("성의 있는 답변", "고객 이탈 위험을 분석해 우선 상담 대상을 제안했습니다. 제 역할은 분석 설계와 결과 보고였습니다. 상담 대상과 비교 집단을 나눠 4주 이탈률을 비교했고, 다른 캠페인 노출도 살폈습니다. 다만 관찰 기간이 짧아 장기 효과는 추가 확인이 필요합니다."),
         ("짧은 답변", "잘 모르겠습니다"),
+        ("중간 결과 요청", "현재 점수 보여 줘"),
+        ("3라운드 답변", "제 답변은 먼저 분석 결과의 의미와 한계를 정리하고, 현업 담당자에게 적용 사례를 설명하겠다는 것입니다. 그 뒤 실제 사용 결과를 확인하겠습니다."),
+        ("4라운드 답변", "제 답변은 지표와 비교 기준을 먼저 정하고 같은 기간의 두 집단을 비교하겠다는 것입니다. 다른 캠페인의 영향을 점검하고 결과의 한계도 함께 보고하겠습니다."),
+        ("5라운드 답변", "제 답변은 데이터 누락의 원인을 확인하고, 특정 고객군에 편향이 있는지 살펴보겠다는 것입니다. 값을 채운 경우와 제외한 경우의 결과도 비교하겠습니다."),
+        ("결과 재요청", "결과 보여 줘"),
+        ("종료 후 답변", "추가로 답변하겠습니다. 분석 지표부터 확인하겠습니다."),
+        ("면접관 변경", "인성 면접으로 바꿔줘"),
     ]
     print(f"회사: {state['company']} / 직무: {state['job']}")
     for name, text in examples:
@@ -299,16 +384,16 @@ def run_demo():
     output = HERE / "outputs"
     output.mkdir(exist_ok=True)
     mermaid = graph.get_graph().draw_mermaid()
-    (output / "step2_graph.mmd").write_text(mermaid, encoding="utf-8")
+    (output / "step3_graph.mmd").write_text(mermaid, encoding="utf-8")
     try:
-        (output / "step2_graph.png").write_bytes(graph.get_graph().draw_mermaid_png())
-        print("\n그래프 구조 그림: outputs/step2_graph.png")
+        (output / "step3_graph.png").write_bytes(graph.get_graph().draw_mermaid_png())
+        print("\n그래프 구조 그림: outputs/step3_graph.png")
     except Exception as exc:
-        print(f"\nPNG 그림 생성 실패: {type(exc).__name__}; Mermaid 원본은 outputs/step2_graph.mmd에 저장했습니다.")
+        print(f"\nPNG 그림 생성 실패: {type(exc).__name__}; Mermaid 원본은 outputs/step3_graph.mmd에 저장했습니다.")
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="2단계 면접 질문과 채점 확인")
+    parser = argparse.ArgumentParser(description="3단계 다섯 라운드와 최종 리포트 확인")
     parser.parse_args()
     run_demo()
 
