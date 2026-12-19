@@ -125,7 +125,7 @@ def format_report(report: FinalReport) -> str:
     )
 
 
-def build_graph(classifier=None, solar=None):
+def build_graph(classifier=None, solar=None, checkpointer=None):
     """입력 분류, 질문, 채점, 최종 리포트를 연결합니다."""
     if classifier is None:
         classifier = make_classifier()
@@ -331,7 +331,7 @@ def build_graph(classifier=None, solar=None):
     )
     for node in ("question", "final_report", "result", "chat", "guide"):
         builder.add_edge(node, END)
-    return builder.compile()
+    return builder.compile(checkpointer=checkpointer)
 
 
 def new_state(company: str, job: str) -> InterviewState:

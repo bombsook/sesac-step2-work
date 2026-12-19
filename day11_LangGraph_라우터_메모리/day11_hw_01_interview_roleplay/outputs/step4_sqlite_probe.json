@@ -1,0 +1,16 @@
+{
+  "database": "checkpoint.db",
+  "thread_id": "probe-ed8d9167357347a6ad212cea3fdf9faa",
+  "tables": [
+    "checkpoints",
+    "writes"
+  ],
+  "saved_state": {
+    "company": "A은행",
+    "job": "데이터 분석",
+    "interviewer": "압박",
+    "completed_rounds": 0,
+    "round_scores": [],
+    "current_question": "A은행 데이터 분석 직무에서, 특정 고객 세그먼트의 이탈 위험을 예측해야 한다면 어떤 데이터 지표와 분석 방법을 선택할지 그 근거와 함께 설명해 주세요."
+  }
+}

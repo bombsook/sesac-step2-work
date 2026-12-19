@@ -1,0 +1,49 @@
+{
+  "sessions": [
+    {
+      "thread_id": "ab9b76a35df54f13a48511c343725489",
+      "company": "B게임사",
+      "job": "서버 개발",
+      "interviewer": "기술",
+      "created_at": "2026-12-19T06:28:41.777703+00:00"
+    },
+    {
+      "thread_id": "2f056c10e7fe451eaea95716e52f0dd2",
+      "company": "A은행",
+      "job": "데이터 분석",
+      "interviewer": "압박",
+      "created_at": "2026-12-19T06:28:41.769622+00:00"
+    }
+  ],
+  "first_before_reopen": {
+    "thread_id": "2f056c10e7fe451eaea95716e52f0dd2",
+    "company": "A은행",
+    "job": "데이터 분석",
+    "interviewer": "압박",
+    "completed_rounds": 1,
+    "round_scores": [
+      2
+    ],
+    "message_count": 5
+  },
+  "first_after_reopen_and_continue": {
+    "thread_id": "2f056c10e7fe451eaea95716e52f0dd2",
+    "company": "A은행",
+    "job": "데이터 분석",
+    "interviewer": "압박",
+    "completed_rounds": 2,
+    "round_scores": [
+      2,
+      1
+    ],
+    "message_count": 8
+  },
+  "second_unchanged": {
+    "thread_id": "ab9b76a35df54f13a48511c343725489",
+    "company": "B게임사",
+    "job": "서버 개발",
+    "interviewer": "기술",
+    "completed_rounds": 0,
+    "round_scores": []
+  }
+}
